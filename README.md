@@ -53,5 +53,3 @@ copy(JSON.stringify(
   2
 ))
 ```
-
-> Для полного набора куки (включая HttpOnly) используй расширение Cookie-Editor или EditThisCookie.

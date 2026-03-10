@@ -29,6 +29,7 @@ class MoviesKinopoiskSpider(scrapy.Spider):
 
 		rating_text = item.css('div[class*="styles_rating"] span[class*="styles_kinopoiskValue"]::text').get()
 		rating = float(rating_text) if rating_text else None
+		is_available_on_kinopoisk = item.css('[class*="styles_onlineButton"]').get() is not None
 
 		return {
 			"название": name,
@@ -37,5 +38,5 @@ class MoviesKinopoiskSpider(scrapy.Spider):
 			"жанр": genre,
 			"режиссёр": director,
 			"рейтинг": rating,
-			"возможно_смотреть_на_кинопоиске": item.css('[class*="styles_onlineButton"]').get() is not None,
+			"возможно_смотреть_на_кинопоиске": is_available_on_kinopoisk,
 		}
