@@ -7,6 +7,10 @@ import scrapy
 
 
 class ParserMoviesKinopoiskItem(scrapy.Item):
-    # define the fields for your item here like:
-    # name = scrapy.Field()
-    pass
+    название = scrapy.Field()
+    год = scrapy.Field()
+    страна = scrapy.Field()
+    жанр = scrapy.Field()
+    режиссёр = scrapy.Field()
+    рейтинг = scrapy.Field()
+    возможно_смотреть_на_кинопоиске = scrapy.Field()

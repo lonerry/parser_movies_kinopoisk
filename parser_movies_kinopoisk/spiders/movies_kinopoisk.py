@@ -1,5 +1,7 @@
 import scrapy
 
+from parser_movies_kinopoisk.items import ParserMoviesKinopoiskItem
+
 
 class MoviesKinopoiskSpider(scrapy.Spider):
 	name = "movies_kinopoisk"
@@ -31,12 +33,12 @@ class MoviesKinopoiskSpider(scrapy.Spider):
 		rating = float(rating_text) if rating_text else None
 		is_available_on_kinopoisk = item.css('[class*="styles_onlineButton"]').get() is not None
 
-		return {
-			"название": name,
-			"год": year,
-			"страна": country,
-			"жанр": genre,
-			"режиссёр": director,
-			"рейтинг": rating,
-			"возможно_смотреть_на_кинопоиске": is_available_on_kinopoisk,
-		}
+		return ParserMoviesKinopoiskItem(
+			название=name,
+			год=year,
+			страна=country,
+			жанр=genre,
+			режиссёр=director,
+			рейтинг=rating,
+			возможно_смотреть_на_кинопоиске=is_available_on_kinopoisk,
+		)
